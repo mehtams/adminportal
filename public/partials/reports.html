@@ -1,0 +1,84 @@
+
+<div style="" id="reports" >
+		<table>
+			<tr>
+				<td>
+					<div style="width:60%">Email Address:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+						<input type="text"  ng-model="semailId" value="" ng-enter="search()" autofocus /></div>
+					</div>
+				</td>
+				<td>
+					<div style="width:60%">First Name:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+						<input type="text"  ng-model="sfirstName" value="" ng-enter="search()"  /></div>
+					</div>
+				</td>
+				<td>
+					<div style="width:60%">Last Name:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+						<input type="text"  ng-model="slastName" value="" ng-enter="search()" /></div>
+					</div>
+				</td>
+				<td>
+					<div style="width:50%">City:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+						<input type="text"  ng-model="scity" value="" ng-enter="search()" /></div>
+					</div>
+				</td>
+				<td>
+					<div style="width:50%">Country:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+						<input type="text"  ng-model="scountry" value="" ng-enter="search()" /></div>
+					</div>
+				</td>
+				<td>
+					<div style="width:60%">Age Group:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+						<input type="text"  ng-model="sageGroup" value="" ng-enter="search()" /></div>
+					</div>
+				</td>
+				<td>
+					<div style="width:70%">Gender:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+					<select ng-change="search1()" ng-model="sgender">
+					  <option value="male">Male</option>
+					  <option value="female">Female</option>
+					</select>
+					</div>
+				</td>
+			</tr>
+		</table>
+		
+		
+		<div style="padding-top:10px" class="ui-btn ui-input-btn ui-corner-all ui-shadow ui-btn-inline">
+		<input type="button" value="Search" data-inline="true" data-role="button" ng-click="search()" /></div>
+		<div style ="border: 1px solid black" ng-repeat="user in users | filter:gtmFilter" >
+			<div ng-switch on="user.userInfo || '_undefined_'" style="padding-top:2%">
+			<div ng-switch-when="_undefined_">
+			</div>
+			<div ng-switch-default>
+			<b><B>User : </B></b> {{user.userInfo.firstName}} {{user.userInfo.lastName}}, {{user.userInfo.city}}, {{user.userInfo.country}}<br>
+			<b><B>Email Id : </B></b> {{user.userInfo.emailId}}<br>
+			<b><B>Age Group : </B></b> {{user.userInfo.ageGroup}}<br>
+			<b><B>Gender : </B></b> {{user.userInfo.gender}}<br>
+			<!-- <b>Gender:</b> Male -->
+			<div style="padding-top:2%">
+				<b>Payment Details </b>
+				<div ng-switch on="user.userRequests.length">
+					<div ng-switch-when="0">
+						<p>User has not made any payment.</p>
+					</div>
+					<table ng-switch-default cellpadding="5">
+						<tbody>
+							<tr>
+								<th>User Name</th>
+								<th>Payment Amount</th>
+								<th>Date/Time</th>
+							</tr>
+							<tr ng-repeat="userRequest in user.userRequests" >
+								<td>{{userRequest.targetUser}}</td>
+								<td>{{userRequest.paidAmount}}</td>
+								<td>{{userRequest.date}}</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+			</div>
+		</div>
+		</div>
+</div>

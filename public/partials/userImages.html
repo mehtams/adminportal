@@ -1,0 +1,112 @@
+<style>
+	body {
+		margin: 0;
+	}    
+	#wrapper {
+		 width: 1005px;
+		 margin: 0 auto;
+	}
+	#leftcolumn, #rightcolumn {
+		border: 1px solid black;
+		float: left;
+		min-height: 450px;
+	}
+	#leftcolumn {
+		 width: 50%;
+		 
+	}
+	#rightcolumn {
+		 width: 50%;
+		
+	}
+</style>
+<div style="" id="reports" >
+		<table>
+			<tr>
+				<td>
+					<div style="width:60%">Email Address:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+						<input type="text"  ng-model="semailId" value="" ng-enter="search()" autofocus /></div>
+					</div>
+				</td>
+				<td>
+					<div style="width:60%">First Name:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+						<input type="text"  ng-model="sfirstName" value="" ng-enter="search()"  /></div>
+					</div>
+				</td>
+				<td>
+					<div style="width:60%">Last Name:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+						<input type="text"  ng-model="slastName" value="" ng-enter="search()" /></div>
+					</div>
+				</td>
+				<td>
+					<div style="width:50%">City:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+						<input type="text"  ng-model="scity" value="" ng-enter="search()" /></div>
+					</div>
+				</td>
+				<td>
+					<div style="width:50%">Country:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+						<input type="text"  ng-model="scountry" value="" ng-enter="search()" /></div>
+					</div>
+				</td>
+				<td>
+					<div style="width:60%">Age Group:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+						<input type="text"  ng-model="sageGroup" value="" ng-enter="search()" /></div>
+					</div>
+				</td>
+				<td>
+					<div style="width:70%">Gender:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+					<select ng-change="search1()" ng-model="sgender">
+					  <option value="male">Male</option>
+					  <option value="female">Female</option>
+					</select>
+					</div>
+				</td>
+			</tr>
+		</table>
+		<div style="padding-top:10px" class="ui-btn ui-input-btn ui-corner-all ui-shadow ui-btn-inline">
+		<input type="button" value="Search" data-inline="true" data-role="button" ng-click="search()" /></div>
+		
+		<div id="wrapper">
+			<div id="leftcolumn">
+				<div style ="border: 1px solid black" ng-repeat="user in users | filter:gtmFilter" >
+			<div ng-switch on="user.userInfo || '_undefined_'" style="padding-top:2%">
+			<div ng-switch-when="_undefined_">
+			</div>
+			<div ng-switch-default>
+				<b><B>User : </B></b> {{user.userInfo.firstName}} {{user.userInfo.lastName}}, {{user.userInfo.city}}, {{user.userInfo.country}}<br>
+				<b><B>Email Id : </B></b> {{user.userInfo.emailId}}<br>
+				<b><B>Age Group : </B></b> {{user.userInfo.ageGroup}}<br>
+				<b><B>Gender : </B></b> {{user.userInfo.gender}}<br>
+			
+				<div style="padding-top:2%">
+					<input type="button" value="Show Images" data-inline="true" data-role="button" ng-click='searchUserImages(user.userInfo.emailId)' />
+				</div>
+			</div>
+		</div>
+		</div>
+			</div>
+			<div id="rightcolumn">
+			<div ng-switch on="userProfileInfo || '_undefined_'">
+				<div ng-switch-when="_undefined_"></div>   
+				<div ng-switch-default style="display:block;">
+					<div ng-switch on="userProfileInfo.images.length">
+					<div ng-switch-when="0">
+						<p>User <b>{{userProfileInfo.emailId}}</b> do not have any image.</p>
+					</div>
+					<div ng-switch-default style="display:block;" id="images">
+						<p>Showing Images of user :<B>{{userProfileInfo.emailId}}</B> </p>
+						<div ng-model="userProfileInfo"  ng-repeat="image in userProfileInfo.images" >
+							<img width="35%" height="35%" src="{{image.imagepath}}">
+							<input type="button" value="Delete" data-inline="true" data-role="button" ng-click='deleteUserImage(userProfileInfo.emailId,image.imageIndex)' />
+							<!-- <a  href="#/deleteImage/{{image.imageIndex}}/{{userProfileInfo.emailId}}" class="ui-link" >Delete</a> -->
+						</div>
+					</div>
+				</div>
+				</div>
+			</div>
+			</div>
+		</div>
+		
+		
+		
+</div>

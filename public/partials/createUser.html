@@ -1,0 +1,21 @@
+<div style="" id="createUser" >
+		<div style="width:30%">User Name:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+			<input ng-model="username" type="text"  ng-change="clearMsg()" placeholder="User Name" value={{username}} ></div></div>
+		<div style="width:30%">Password:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+		<input ng-model="password" type="password"  ng-change="clearMsg()" placeholder="Password" value={{username}} ></div></div>
+		<!--
+		<div style="width:30%">Email Id:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset">
+			<input ng-model="data.payment.amount" type="text" placeholder="email id" value="" ></div></div>
+		-->
+		<div><p>{{successMsg}}</p></div>
+		<div style="padding-left:8%; padding-top:8px;">
+		<div class="ui-btn ui-input-btn ui-corner-all ui-shadow ui-btn-inline"></div>
+			<div class="ui-btn ui-input-btn ui-corner-all ui-shadow ui-btn-inline">
+				<input type="button" value="Create" data-inline="true" data-role="button"ng-click="createUser()" >
+				<input type="button" value="Reset" data-inline="true" data-role="button" ng-click="clear()">
+			</div>	
+		</div>
+	</div>
+	
+	
+	

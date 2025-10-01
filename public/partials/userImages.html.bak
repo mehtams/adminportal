@@ -1,0 +1,30 @@
+<div style="" id="userPic">
+		<div style="width:60%">Search by Email: <div class="ui-input-search ui-body-inherit ui-corner-all ui-shadow-inset ui-input-has-clear">
+			<input type="text" data-type="search" ng-model="emailId" placeholder="Email Address" value="" ng-enter="searchUser()" autofocus/>
+			<a title="Clear text" class="ui-input-clear ui-btn ui-icon-delete ui-btn-icon-notext ui-corner-all ui-input-clear-hidden" ng-click="clear()" >Clear text</a>
+		</div> 
+			<div style="padding-top:8px;" class="ui-btn ui-input-btn ui-corner-all ui-shadow ui-btn-inline">
+			<input type="button" value="Search" data-inline="true" data-role="button" ng-click="searchUser()" ></div>
+		</div>
+		
+		<div ng-switch on="userProfileInfo.userInfo || '_undefined_'" style="padding-top:3%">
+			<div ng-switch-when="_undefined_">
+			
+			</div>
+			<div ng-switch-default><b>Search Result </b>
+			<div style="padding-top:3%">
+				<B>User Name : </B> {{userProfileInfo.userInfo.firstName}} {{userProfileInfo.userInfo.lastName}}
+			</div></div>
+		</div>
+</div>
+		<div ng-switch on="userProfileInfo.images.length">
+			<div ng-switch-when="0">
+				<p>User do not have any image.</p>
+			</div>
+			<div ng-switch-default style="display:block;" id="images">
+				<div ng-model="userProfileInfo"  ng-repeat="image in userProfileInfo.images" >
+					<img width="35%" height="35%" src="{{image.imagepath}}">
+					<a  href="#/deleteImage/{{image.imageIndex}}/{{emailId}}" class="ui-link" >Delete</a>
+				</div>
+			</div>
+		</div>

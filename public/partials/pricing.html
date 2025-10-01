@@ -1,0 +1,15 @@
+<div style="" id="pricing" >
+		<div style="width:30%">Amount to be charged:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset"><input ng-model="data.payment.amount" type="text" placeholder="Amount" value={{data.payment.amount}}></div></div>
+		<div style="width:30%">Amount to be shared:<div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset"><input ng-model="data.payment.sharedAmount" type="text" placeholder="Amount" value={{data.payment.sharedAmount}}></div></div>
+		<div style="padding-left:8%; padding-top:8px;">
+		<div class="ui-btn ui-input-btn ui-corner-all ui-shadow ui-btn-inline"></div>
+		
+			<div class="ui-btn ui-input-btn ui-corner-all ui-shadow ui-btn-inline">
+				<input type="button" value="Save" data-inline="true" data-role="button"ng-click="save()" >
+				<input type="button" value="Reset" data-inline="true" data-role="button" ng-click="cancel()">
+			</div>
+			
+		</div>
+	</div>
+	
+	
